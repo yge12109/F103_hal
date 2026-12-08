@@ -29,7 +29,9 @@ int main(void)
     /////////////////////////////////// 定时器外设初始化（通用定时器定时中断指示灯翻转、通用定时器输出PWM占空比调呼吸灯）
     //gtim_timx_int_init(5000 - 1, 7200 - 1);  /* 定时时间=(arr+1)*(psc+1)/fclk=500ms */
     //gtim_timx_pwm_chy_init(500 - 1, 72 - 1);  /* 0.5ms计数周期, 2Khz的PWM. */
-    gtim_timx_cap_chy_init(0XFFFF, 72 - 1);     /* 以1Mhz的频率计数 捕获 */
+    //gtim_timx_cap_chy_init(0XFFFF, 72 - 1);     /* 以1Mhz的频率计数 输入捕获 */
+    gtim_timx_cnt_chy_init(0);                  /* 定时器计数初始化, 不分频，自动重装载65535 */
+    gtim_timx_cnt_chy_restart();                /* 重启计数 */
 
     /////////////////////////////////// 用户代码初始化
     printf("start loop\r\n");
@@ -39,8 +41,8 @@ int main(void)
     while(1)
     {
         //TimPwmTest(); 
-        TimInputCapTest();
-
+        //TimInputCapTest();
+        TimInputCapPulseCountingTest();
 
         //LED_TROGGLE(en_LED_RED);
         //delay_ms(200);

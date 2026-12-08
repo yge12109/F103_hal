@@ -72,6 +72,30 @@ extern uint8_t g_timxchy_cap_sta;    /* ÊäÈë²¶»ñ×´Ì¬ */
 extern uint16_t g_timxchy_cap_val;   /* ÊäÈë²¶»ñÖµ */
 
 
+
+/*********************************ÒÔÏÂÊÇÍ¨ÓÃ¶¨Ê±Æ÷Âö³å¼ÆÊýÊµÑéÏà¹Øºê¶¨Òå*************************************/
+
+/* TIMX ÊäÈë¼ÆÊý¶¨Òå
+* ÕâÀïµÄÊäÈë¼ÆÊýÊ¹ÓÃ¶¨Ê±Æ÷TIM2_CH1,²¶»ñWK_UP°´¼üµÄÊäÈë
+* Ä¬ÈÏÊÇÕë¶ÔTIM2~TIM5, Ö»ÓÐCH1ºÍCH2Í¨µÀ¿ÉÒÔÓÃ×öÊäÈë¼ÆÊý, CH3/CH4²»Ö§³Ö!
+* ×¢Òâ: Í¨¹ýÐÞ¸ÄÕâ¼¸¸öºê¶¨Òå,¿ÉÒÔÖ§³ÖTIM1~TIM8ÈÎÒâÒ»¸ö¶¨Ê±Æ÷,CH1/CH2¶ÔÓ¦IO¿Ú×öÊäÈë¼ÆÊý
+*       ÌØ±ðÒª×¢Òâ:Ä¬ÈÏÓÃµÄPA0,ÉèÖÃµÄÊÇÏÂÀ­ÊäÈë!Èç¹û¸ÄÆäËûIO,¶ÔÓ¦µÄÉÏÏÂÀ­·½Ê½Ò²µÃ¸Ä!
+*/
+#define GTIM_TIMX_CNT_CHY_GPIO_PORT            GPIOA
+#define GTIM_TIMX_CNT_CHY_GPIO_PIN             GPIO_PIN_0
+#define GTIM_TIMX_CNT_CHY_GPIO_CLK_ENABLE()    do{ __HAL_RCC_GPIOA_CLK_ENABLE(); }while(0)   /* PA¿ÚÊ±ÖÓÊ¹ÄÜ */
+
+#define GTIM_TIMX_CNT                          TIM2
+#define GTIM_TIMX_CNT_IRQn                     TIM2_IRQn
+#define GTIM_TIMX_CNT_IRQHandler               TIM2_IRQHandler
+#define GTIM_TIMX_CNT_CHY                      TIM_CHANNEL_1                                 /* Í¨µÀY,  1<= Y <=2 */
+#define GTIM_TIMX_CNT_CHY_CLK_ENABLE()         do{ __HAL_RCC_TIM2_CLK_ENABLE(); }while(0)    /* TIM2 Ê±ÖÓÊ¹ÄÜ */
+
+extern TIM_HandleTypeDef g_timx_cnt_chy_handle; 
+extern uint32_t g_timxchy_cnt_ofcnt;  /* ¼ÇÂ¼¶¨Ê±Æ÷¼ÆÊýÆ÷µÄÒç³ö´ÎÊý, ·½±ã¼ÆËã×ÜÂö³å¸öÊý */
+
+
+
 /******************************************************************************************/
 
 void gtim_timx_int_init(uint16_t arr, uint16_t psc);        /* Í¨ÓÃ¶¨Ê±Æ÷ ¶¨Ê±ÖÐ¶Ï³õÊ¼»¯º¯Êý */
@@ -79,4 +103,9 @@ void gtim_timx_pwm_chy_init(uint16_t arr, uint16_t psc);    /* Í¨ÓÃ¶¨Ê±Æ÷ PWM³õÊ
 void TimPwmTest(void);                                      /* Í¨ÓÃ¶¨Ê±Æ÷ PWMµ÷½ÚÕ¼¿Õ±È²âÊÔº¯Êý */
 void gtim_timx_cap_chy_init(uint16_t arr, uint16_t psc);    /* Í¨ÓÃ¶¨Ê±Æ÷ ÊäÈë²¶»ñ³õÊ¼»¯º¯Êý */
 void TimInputCapTest(void);                                 /* Í¨ÓÃ¶¨Ê±Æ÷ ÊäÈë²¶»ñ²âÁ¿¸ßµçÆ½Ê±¼ä²âÊÔº¯Êý */
+void gtim_timx_cnt_chy_init(uint16_t psc);                  /* Í¨ÓÃ¶¨Ê±Æ÷ Âö³å¼ÆÊý³õÊ¼»¯º¯Êý */
+uint32_t gtim_timx_cnt_chy_get_count(void);                 /* Í¨ÓÃ¶¨Ê±Æ÷ »ñÈ¡Âö³å¼ÆÊý */
+void gtim_timx_cnt_chy_restart(void);                       /* Í¨ÓÃ¶¨Ê±Æ÷ ÖØÆô¼ÆÊýÆ÷ */
+void TimInputCapPulseCountingTest(void);                    /* Í¨ÓÃ¶¨Ê±Æ÷ ÊäÈë²¶»ñÂö³å¼ÆÊý²âÊÔº¯Êý */
+
 #endif
